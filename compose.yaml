@@ -1,0 +1,43 @@
+name: trustlens
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trustlens-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      POSTGRES_DB: postgres
+
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Required}
+      MARKETPLACE_DB_PASSWORD: ${MARKETPLACE_DB_PASSWORD:?Required}
+      RISK_DB_PASSWORD: ${RISK_DB_PASSWORD:?Required}
+      INVESTIGATION_DB_PASSWORD: ${INVESTIGATION_DB_PASSWORD:?Required}
+
+    ports:
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init:/docker-entrypoint-initdb.d:ro
+
+    networks:
+      - trustlens-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+    mem_limit: 512m
+
+volumes:
+  postgres_data:
+
+networks:
+  trustlens-network:
+    driver: bridge
