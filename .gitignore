@@ -1,0 +1,88 @@
+# =========================
+# Operating systems
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDEs and editors
+# =========================
+.idea/
+*.iml
+.vscode/
+*.swp
+
+# =========================
+# Java / Maven / Gradle
+# =========================
+target/
+build/
+.gradle/
+*.class
+*.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# =========================
+# Angular / Node.js
+# =========================
+node_modules/
+dist/
+.angular/
+.nx/
+npm-debug.log*
+
+# =========================
+# Environment and secrets
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# =========================
+# Machine Learning
+# =========================
+machine-learning/datasets/*
+!machine-learning/datasets/README.md
+
+*.joblib
+*.pkl
+*.onnx
+*.safetensors
+
+# =========================
+# Testing and coverage
+# =========================
+coverage/
+.coverage
+htmlcov/
+test-results/
+playwright-report/
+
+# =========================
+# AWS SAM
+# =========================
+.aws-sam/
+
+# =========================
+# Logs and temporary files
+# =========================
+*.log
+tmp/
+temp/
