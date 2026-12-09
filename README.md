@@ -48,4 +48,3 @@ TrustLens is designed around the following architectural principles:
 - Synthetic marketplace activity generated for testing and demonstration.
 
 Risk scores represent indicators of potentially suspicious activity rather than definitive evidence of fraud. Human review remains an essential part of the investigation process.
-
