@@ -35,6 +35,49 @@ services:
 
     mem_limit: 512m
 
+  auth-service:
+    build:
+      context: ./services/auth-service
+      dockerfile: Dockerfile
+
+    container_name: trustlens-auth-service
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      AUTH_DB_URL: jdbc:postgresql://postgres:5432/auth_db
+      AUTH_DB_USERNAME: auth_user
+      AUTH_DB_PASSWORD: ${AUTH_DB_PASSWORD:?Required}
+
+      AUTH_SERVICE_PORT: 8081
+
+      JWT_PRIVATE_KEY_PATH: /run/secrets/jwt-private.pem
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
+      JWT_ISSUER: ${JWT_ISSUER:-trustlens-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-trustlens-api}
+      JWT_EXPIRATION_SECONDS: ${JWT_EXPIRATION_SECONDS:-900}
+
+      ADMIN_BOOTSTRAP_ENABLED: ${ADMIN_BOOTSTRAP_ENABLED:-false}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      ADMIN_FIRST_NAME: ${ADMIN_FIRST_NAME:-System}
+      ADMIN_LAST_NAME: ${ADMIN_LAST_NAME:-Administrator}
+
+    volumes:
+      - ./infrastructure/secrets/jwt-private.pem:/run/secrets/jwt-private.pem:ro
+      - ./infrastructure/secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+
+    ports:
+      - "127.0.0.1:8081:8081"
+
+    networks:
+      - trustlens-network
+
+    mem_limit: 512m
+
 volumes:
   postgres_data:
 
