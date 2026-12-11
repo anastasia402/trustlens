@@ -54,6 +54,23 @@ public class SecurityConfig {
                     "/actuator/info"
                 ).hasRole("ADMIN")
 
+                .pathMatchers(
+                    HttpMethod.GET,
+                    "/api/sellers",
+                    "/api/sellers/**",
+                    "/api/listings",
+                    "/api/listings/**",
+                    "/api/reviews",
+                    "/api/reviews/**"
+                ).hasAnyRole("ADMIN", "ANALYST", "VIEWER")
+
+                .pathMatchers(
+                    HttpMethod.POST,
+                    "/api/sellers",
+                    "/api/listings",
+                    "/api/reviews"
+                ).hasRole("ADMIN")
+
                 .anyExchange().denyAll()
             )
 
