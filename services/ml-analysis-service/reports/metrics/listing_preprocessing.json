@@ -1,0 +1,69 @@
+{
+    "dataset": "mercari-price-suggestion",
+    "currency": "USD",
+    "random_state": 42,
+    "total_rows": 1482535,
+    "valid_rows": 1481661,
+    "excluded_rows": 874,
+    "sampling_method": "uniform_random_priority",
+    "sample_size": 200000,
+    "sampling_fraction": 0.1349836433570162,
+    "sample_statistics": {
+        "sample_size": 200000,
+        "mean": 26.6622875,
+        "median": 17.0,
+        "standard_deviation": 37.79143123750036,
+        "variance": 1428.1922749787184,
+        "minimum": 3.0,
+        "maximum": 1909.0,
+        "q1": 10.0,
+        "q3": 29.0,
+        "percentile_95": 75.0,
+        "percentile_99": 166.0,
+        "skewness": 10.737544039332546
+    },
+    "splits": {
+        "train": {
+            "sample_size": 140000,
+            "mean": 26.583571428571428,
+            "median": 17.0,
+            "standard_deviation": 36.674764850026406,
+            "variance": 1345.0383768047323,
+            "minimum": 3.0,
+            "maximum": 1500.0,
+            "q1": 10.0,
+            "q3": 29.0,
+            "percentile_95": 75.0,
+            "percentile_99": 166.0,
+            "skewness": 9.670087188819105
+        },
+        "validation": {
+            "sample_size": 30000,
+            "mean": 26.621266666666667,
+            "median": 17.0,
+            "standard_deviation": 36.79696561246364,
+            "variance": 1354.0166782848316,
+            "minimum": 3.0,
+            "maximum": 1206.0,
+            "q1": 10.0,
+            "q3": 29.0,
+            "percentile_95": 75.0,
+            "percentile_99": 171.0,
+            "skewness": 8.859045568313624
+        },
+        "test": {
+            "sample_size": 30000,
+            "mean": 27.07065,
+            "median": 17.0,
+            "standard_deviation": 43.4778956615643,
+            "variance": 1890.3274111578717,
+            "minimum": 3.0,
+            "maximum": 1909.0,
+            "q1": 10.0,
+            "q3": 29.0,
+            "percentile_95": 76.0,
+            "percentile_99": 176.0,
+            "skewness": 14.547694729372123
+        }
+    }
+}

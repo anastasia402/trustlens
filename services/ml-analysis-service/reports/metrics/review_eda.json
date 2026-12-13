@@ -1,0 +1,118 @@
+{
+    "dataset": "fake_reviews_dataset",
+    "original_sample_size": 40432,
+    "valid_sample_size": 40432,
+    "missing_values": {
+        "category": 0,
+        "rating": 0,
+        "label": 0,
+        "text_": 0
+    },
+    "duplicate_rows": 12,
+    "duplicate_texts": 20,
+    "class_counts": {
+        "CG": 20216,
+        "OR": 20216
+    },
+    "class_proportions": {
+        "CG": 0.5,
+        "OR": 0.5
+    },
+    "descriptive_statistics": {
+        "rating": {
+            "count": 40432.0,
+            "mean": 4.256578947368421,
+            "std": 1.1443539194684895,
+            "min": 1.0,
+            "25%": 4.0,
+            "50%": 5.0,
+            "75%": 5.0,
+            "95%": 5.0,
+            "max": 5.0
+        },
+        "character_count": {
+            "count": 40432.0,
+            "mean": 351.2719628017412,
+            "std": 369.81356987478335,
+            "min": 24.0,
+            "25%": 107.0,
+            "50%": 198.0,
+            "75%": 439.0,
+            "95%": 1209.0,
+            "max": 2827.0
+        },
+        "word_count": {
+            "count": 40432.0,
+            "mean": 67.46542342698852,
+            "std": 69.58133271561091,
+            "min": 1.0,
+            "25%": 21.0,
+            "50%": 39.0,
+            "75%": 85.0,
+            "95%": 234.0,
+            "max": 373.0
+        }
+    },
+    "class_statistics": {
+        "CG": {
+            "count": 20216,
+            "mean": 61.288237039968344,
+            "median": 35.0,
+            "std": 61.79901496739894,
+            "var": 3819.118250940798,
+            "min": 1,
+            "max": 318
+        },
+        "OR": {
+            "count": 20216,
+            "mean": 73.64260981400871,
+            "median": 42.0,
+            "std": 76.07841966649667,
+            "var": 5787.925938951586,
+            "min": 5,
+            "max": 373
+        }
+    },
+    "category_distribution": {
+        "Books_5": {
+            "CG": 2185,
+            "OR": 2185
+        },
+        "Clothing_Shoes_and_Jewelry_5": {
+            "CG": 1924,
+            "OR": 1924
+        },
+        "Electronics_5": {
+            "CG": 1994,
+            "OR": 1994
+        },
+        "Home_and_Kitchen_5": {
+            "CG": 2028,
+            "OR": 2028
+        },
+        "Kindle_Store_5": {
+            "CG": 2365,
+            "OR": 2365
+        },
+        "Movies_and_TV_5": {
+            "CG": 1794,
+            "OR": 1794
+        },
+        "Pet_Supplies_5": {
+            "CG": 2127,
+            "OR": 2127
+        },
+        "Sports_and_Outdoors_5": {
+            "CG": 1973,
+            "OR": 1973
+        },
+        "Tools_and_Home_Improvement_5": {
+            "CG": 1929,
+            "OR": 1929
+        },
+        "Toys_and_Games_5": {
+            "CG": 1897,
+            "OR": 1897
+        }
+    }
+}

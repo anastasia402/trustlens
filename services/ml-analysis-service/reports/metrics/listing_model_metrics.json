@@ -1,0 +1,71 @@
+{
+    "random_state": 42,
+    "training_sample_size": 140000,
+    "selection_sample_size": 15000,
+    "reference_sample_size": 15000,
+    "test_sample_size": 30000,
+    "selection_metric": "rmsle",
+    "validation_results": {
+        "median_baseline": {
+            "sample_size": 15000,
+            "mae": 16.265133333333335,
+            "rmse": 40.13897150318296,
+            "rmsle": 0.7541029283237398,
+            "median_absolute_error": 7.9999999999999964,
+            "r2": -0.06575187367260527,
+            "log_r2": -0.01542061891874047,
+            "training_seconds": 0.01740837504621595
+        },
+        "ridge_regression": {
+            "sample_size": 15000,
+            "mae": 13.055197850486188,
+            "rmse": 34.08964985129791,
+            "rmsle": 0.5755320972052244,
+            "median_absolute_error": 6.066835652223284,
+            "r2": 0.23127907081326848,
+            "log_r2": 0.40854212101742793,
+            "training_seconds": 0.31186491705011576
+        },
+        "lightgbm": {
+            "sample_size": 15000,
+            "mae": 12.379694123956085,
+            "rmse": 32.096940480797755,
+            "rmsle": 0.5515337123485242,
+            "median_absolute_error": 5.7726015341497225,
+            "r2": 0.31852347800283287,
+            "log_r2": 0.45683866032053666,
+            "training_seconds": 1.9462074170587584
+        }
+    },
+    "selected_model": "lightgbm",
+    "reference_statistics": {
+        "sample_size": 15000,
+        "mean": 0.4176701310839784,
+        "median": 0.3328310224405562,
+        "standard_deviation": 0.360328270362922,
+        "variance": 0.129836462422735,
+        "minimum": 3.560048965800533e-05,
+        "maximum": 3.5226441399050814,
+        "p90": 0.8657907885072956,
+        "p95": 1.081553642045919,
+        "p99": 1.7167519362285555
+    },
+    "test_metrics": {
+        "sample_size": 30000,
+        "mae": 12.593626607449682,
+        "rmse": 37.98829227228428,
+        "rmsle": 0.5554069759893505,
+        "median_absolute_error": 5.747220499238172,
+        "r2": 0.2365563518108439,
+        "log_r2": 0.4494869367436828
+    },
+    "test_anomaly_distribution": {
+        "low": 26978,
+        "medium": 2708,
+        "high": 314
+    },
+    "risk_thresholds": {
+        "medium": 90.0,
+        "high": 99.0
+    }
+}

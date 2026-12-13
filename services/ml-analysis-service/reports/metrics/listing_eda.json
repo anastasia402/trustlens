@@ -1,0 +1,62 @@
+{
+    "dataset": "mercari-price-suggestion",
+    "currency": "USD",
+    "total_rows": 1482535,
+    "missing_values": {
+        "train_id": 0,
+        "name": 0,
+        "item_condition_id": 0,
+        "category_name": 6327,
+        "brand_name": 632682,
+        "price": 0,
+        "shipping": 0,
+        "item_description": 6
+    },
+    "non_positive_prices": 874,
+    "missing_prices": 0,
+    "price_statistics": {
+        "sample_size": 1481661,
+        "mean": 26.753288032822624,
+        "median": 17.0,
+        "standard_deviation": 38.59197876523764,
+        "variance": 1489.340825016553,
+        "minimum": 3.0,
+        "maximum": 2009.0,
+        "q1": 10.0,
+        "q3": 29.0,
+        "iqr": 19.0,
+        "percentile_95": 75.0,
+        "percentile_99": 170.0,
+        "skewness": 11.393683999071005,
+        "kurtosis": 283.79626487060045,
+        "log_price_skewness": 0.6990683732394388,
+        "lower_iqr_fence": -18.5,
+        "upper_iqr_fence": 57.5,
+        "iqr_outlier_count": 119352,
+        "iqr_outlier_proportion": 0.080552839009733
+    },
+    "category_distribution": {
+        "Women": 664385,
+        "Beauty": 207828,
+        "Kids": 171689,
+        "Electronics": 122690,
+        "Men": 93680,
+        "Home": 67871,
+        "Vintage & Collectibles": 46530,
+        "Other": 45351,
+        "Handmade": 30842,
+        "Sports & Outdoors": 25342,
+        "Unknown": 6327
+    },
+    "condition_distribution": {
+        "1": 640549,
+        "3": 432161,
+        "2": 375479,
+        "4": 31962,
+        "5": 2384
+    },
+    "shipping_distribution": {
+        "0": 819435,
+        "1": 663100
+    }
+}
