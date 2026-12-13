@@ -1,0 +1,35 @@
+{
+    "target_precision": 0.98,
+    "minimum_positive_predictions": 100,
+    "medium_threshold": 0.5060254504984271,
+    "high_threshold": 0.7872286580675295,
+    "validation_high_threshold_metrics": {
+        "threshold": 0.7872286580675295,
+        "sample_size": 6061,
+        "positive_predictions": 2760,
+        "true_positives": 2705,
+        "false_positives": 55,
+        "false_negatives": 324,
+        "true_negatives": 2977,
+        "precision": 0.980072463768116,
+        "recall": 0.8930340046219875,
+        "false_positive_rate": 0.018139841688654353
+    },
+    "test_high_threshold_metrics": {
+        "threshold": 0.7872286580675295,
+        "sample_size": 6061,
+        "positive_predictions": 2776,
+        "true_positives": 2712,
+        "false_positives": 64,
+        "false_negatives": 316,
+        "true_negatives": 2969,
+        "precision": 0.9769452449567724,
+        "recall": 0.8956406869220608,
+        "false_positive_rate": 0.021101219914276294
+    },
+    "test_risk_distribution": {
+        "low": 3049,
+        "medium": 236,
+        "high": 2776
+    }
+}

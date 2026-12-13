@@ -1,0 +1,101 @@
+{
+    "random_state": 42,
+    "training_sample_size": 28283,
+    "validation_sample_size": 6061,
+    "test_sample_size": 6061,
+    "validation_results": {
+        "naive_bayes": {
+            "sample_size": 6061,
+            "threshold": 0.4494463681890409,
+            "accuracy": 0.9163504372215806,
+            "precision": 0.914257555847569,
+            "recall": 0.9187850775833608,
+            "f1": 0.9165157253416762,
+            "roc_auc": 0.9743244938331399,
+            "average_precision": 0.9767332605632086,
+            "brier_score": 0.06134708016260705,
+            "log_loss": 0.20477613015457097,
+            "confusion_matrix": [
+                [
+                    2771,
+                    261
+                ],
+                [
+                    246,
+                    2783
+                ]
+            ],
+            "training_seconds": 6.739052582997829
+        },
+        "logistic_regression": {
+            "sample_size": 6061,
+            "threshold": 0.48500810754032964,
+            "accuracy": 0.9361491503052302,
+            "precision": 0.9385790172642763,
+            "recall": 0.9333113238692637,
+            "f1": 0.9359377586492302,
+            "roc_auc": 0.983015764060868,
+            "average_precision": 0.9843605918788036,
+            "brier_score": 0.0486113331176339,
+            "log_loss": 0.1653265217086041,
+            "confusion_matrix": [
+                [
+                    2847,
+                    185
+                ],
+                [
+                    202,
+                    2827
+                ]
+            ],
+            "training_seconds": 7.032359082950279
+        },
+        "linear_svm": {
+            "sample_size": 6061,
+            "threshold": 0.5060254504984271,
+            "accuracy": 0.9498432601880877,
+            "precision": 0.952507472600465,
+            "recall": 0.946847144272037,
+            "f1": 0.9496688741721855,
+            "roc_auc": 0.9892972810762454,
+            "average_precision": 0.9899704601404222,
+            "brier_score": 0.03868241018513113,
+            "log_loss": 0.13143736103399548,
+            "confusion_matrix": [
+                [
+                    2889,
+                    143
+                ],
+                [
+                    161,
+                    2868
+                ]
+            ],
+            "training_seconds": 7.427252124994993
+        }
+    },
+    "selected_model": "linear_svm",
+    "selected_threshold": 0.5060254504984271,
+    "test_metrics": {
+        "sample_size": 6061,
+        "threshold": 0.5060254504984271,
+        "accuracy": 0.9475334103283286,
+        "precision": 0.949867197875166,
+        "recall": 0.9448480845442536,
+        "f1": 0.9473509933774834,
+        "roc_auc": 0.988317847578007,
+        "average_precision": 0.9889225971465118,
+        "brier_score": 0.03972838780345511,
+        "log_loss": 0.13699429267890162,
+        "confusion_matrix": [
+            [
+                2882,
+                151
+            ],
+            [
+                167,
+                2861
+            ]
+        ]
+    }
+}

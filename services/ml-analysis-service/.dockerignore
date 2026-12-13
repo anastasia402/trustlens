@@ -1,0 +1,17 @@
+.venv/
+.idea/
+.vscode/
+.git/
+.env
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+data/
+models/
+reports/
+training/
+tests/
+.DS_Store

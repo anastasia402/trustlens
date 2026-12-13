@@ -1,6 +1,51 @@
 name: trustlens
 
 services:
+  ml-analysis-service:
+    build:
+      context: ./services/ml-analysis-service
+      dockerfile: Dockerfile
+
+    container_name: trustlens-ml-analysis-service
+
+    environment:
+      SERVICE_PORT: 8083
+
+      MODELS_DIR: /app/models
+
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      KAFKA_RESULTS_TOPIC: analysis.results
+
+      OMP_NUM_THREADS: 2
+      OPENBLAS_NUM_THREADS: 2
+      MKL_NUM_THREADS: 2
+
+    ports:
+      - "127.0.0.1:8083:8083"
+
+    volumes:
+      - ./services/ml-analysis-service/models:/app/models:ro
+
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      risk-service:
+        condition: service_started
+
+    networks:
+      - trustlens-network
+
+    mem_limit: 768m
+
+    restart: unless-stopped
+
   risk-service:
     build:
       context: ./services/risk-service

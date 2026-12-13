@@ -1,0 +1,42 @@
+{
+    "original_sample_size": 40432,
+    "final_sample_size": 40405,
+    "conflicting_rows_removed": 0,
+    "duplicate_rows_removed": 27,
+    "random_state": 42,
+    "splits": {
+        "train": {
+            "sample_size": 28283,
+            "class_counts": {
+                "OR": 14150,
+                "CG": 14133
+            },
+            "class_proportions": {
+                "OR": 0.5003005338896157,
+                "CG": 0.49969946611038435
+            }
+        },
+        "validation": {
+            "sample_size": 6061,
+            "class_counts": {
+                "OR": 3032,
+                "CG": 3029
+            },
+            "class_proportions": {
+                "OR": 0.5002474839135456,
+                "CG": 0.4997525160864544
+            }
+        },
+        "test": {
+            "sample_size": 6061,
+            "class_counts": {
+                "OR": 3033,
+                "CG": 3028
+            },
+            "class_proportions": {
+                "OR": 0.5004124731892426,
+                "CG": 0.4995875268107573
+            }
+        }
+    }
+}
