@@ -93,6 +93,42 @@ services:
 
     mem_limit: 512m
 
+  investigation-service:
+    build:
+      context: ./services/investigation-service
+      dockerfile: Dockerfile
+
+    container_name: trustlens-investigation-service
+
+    environment:
+      INVESTIGATION_DB_URL: jdbc:postgresql://postgres:5432/investigation_db
+      INVESTIGATION_DB_USERNAME: investigation_user
+      INVESTIGATION_DB_PASSWORD: ${INVESTIGATION_DB_PASSWORD}
+      INVESTIGATION_SERVICE_PORT: 8085
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      JWT_PUBLIC_KEY_PATH: /app/secrets/jwt-public.pem
+      OUTBOX_POLL_INTERVAL_MS: 2000
+      INVESTIGATION_SERVICE_URL: http://investigation-service:8085
+
+    ports:
+      - "127.0.0.1:8085:8085"
+
+    volumes:
+      - ./infrastructure/secrets/jwt-public.pem:/app/secrets/jwt-public.pem:ro
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+    networks:
+      - trustlens-network
+
+    mem_limit: 512m
+
+    restart: unless-stopped
+
   rabbitmq:
     image: rabbitmq:4.1-management-alpine
     container_name: trustlens-rabbitmq
@@ -249,6 +285,7 @@ services:
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:4200}
       MARKETPLACE_SERVICE_URL: http://marketplace-service:8082
       RISK_SERVICE_URL: http://risk-service:8084
+      INVESTIGATION_SERVICE_URL: http://investigation-service:8085
 
     volumes:
       - ./infrastructure/secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro

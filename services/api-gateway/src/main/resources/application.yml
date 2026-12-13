@@ -22,6 +22,11 @@ spring:
               predicates:
                 - Path=/api/risk/**
 
+            - id: investigation-service
+              uri: ${INVESTIGATION_SERVICE_URL:http://localhost:8085}
+              predicates:
+                - Path=/api/investigations,/api/investigations/**
+
 server:
   port: ${API_GATEWAY_PORT:8000}
 
