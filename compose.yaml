@@ -1,6 +1,81 @@
 name: trustlens
 
 services:
+  risk-service:
+    build:
+      context: ./services/risk-service
+      dockerfile: Dockerfile
+
+    container_name: trustlens-risk-service
+    restart: unless-stopped
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+    environment:
+      RISK_SERVICE_PORT: 8084
+
+      RISK_DB_URL: jdbc:postgresql://postgres:5432/risk_db
+      RISK_DB_USERNAME: risk_user
+      RISK_DB_PASSWORD: ${RISK_DB_PASSWORD:?Required}
+
+      KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-trustlens}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Required}
+
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt-public.pem
+      JWT_ISSUER: ${JWT_ISSUER:-trustlens-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-trustlens-api}
+
+      OUTBOX_POLL_INTERVAL_MS: 2000
+
+    volumes:
+      - ./infrastructure/secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
+
+    ports:
+      - "127.0.0.1:8084:8084"
+
+    networks:
+      - trustlens-network
+
+    mem_limit: 512m
+
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    container_name: trustlens-rabbitmq
+    restart: unless-stopped
+
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-trustlens}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Required}
+
+    ports:
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+    networks:
+      - trustlens-network
+
+    healthcheck:
+      test: "rabbitmq-diagnostics -q ping"
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+    mem_limit: 512m
+
   marketplace-service:
     build:
       context: ./services/marketplace-service
@@ -118,6 +193,7 @@ services:
     depends_on:
       - auth-service
       - marketplace-service
+      - risk-service
 
     environment:
       API_GATEWAY_PORT: 8000
@@ -127,6 +203,7 @@ services:
       JWT_AUDIENCE: ${JWT_AUDIENCE:-trustlens-api}
       FRONTEND_ORIGIN: ${FRONTEND_ORIGIN:-http://localhost:4200}
       MARKETPLACE_SERVICE_URL: http://marketplace-service:8082
+      RISK_SERVICE_URL: http://risk-service:8084
 
     volumes:
       - ./infrastructure/secrets/jwt-public.pem:/run/secrets/jwt-public.pem:ro
@@ -222,6 +299,7 @@ services:
 volumes:
   postgres_data:
   kafka_data:
+  rabbitmq_data:
 
 networks:
   trustlens-network:

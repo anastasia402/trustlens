@@ -71,6 +71,11 @@ public class SecurityConfig {
                     "/api/reviews"
                 ).hasRole("ADMIN")
 
+                .pathMatchers(
+                    HttpMethod.GET,
+                    "/api/risk/**"
+                ).hasAnyRole("ADMIN", "ANALYST", "VIEWER")
+
                 .anyExchange().denyAll()
             )
 
