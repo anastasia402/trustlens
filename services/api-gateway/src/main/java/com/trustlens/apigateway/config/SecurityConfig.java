@@ -76,6 +76,25 @@ public class SecurityConfig {
                     "/api/risk/**"
                 ).hasAnyRole("ADMIN", "ANALYST", "VIEWER")
 
+                .pathMatchers(
+                    HttpMethod.GET,
+                    "/api/investigations/assigned-to-me",
+                    "/api/investigations/*/notes"
+                ).hasAnyRole("ADMIN", "ANALYST")
+
+                .pathMatchers(
+                    HttpMethod.GET,
+                    "/api/investigations",
+                    "/api/investigations/**"
+                ).hasAnyRole("ADMIN", "ANALYST", "VIEWER")
+
+                .pathMatchers(
+                    HttpMethod.POST,
+                    "/api/investigations/*/claim",
+                    "/api/investigations/*/resolve",
+                    "/api/investigations/*/notes"
+                ).hasAnyRole("ADMIN", "ANALYST")
+
                 .anyExchange().denyAll()
             )
 

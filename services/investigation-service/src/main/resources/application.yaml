@@ -1,0 +1,61 @@
+spring:
+  application:
+    name: investigation-service
+
+  datasource:
+    url: ${INVESTIGATION_DB_URL:jdbc:postgresql://localhost:5433/investigation_db}
+    username: ${INVESTIGATION_DB_USERNAME:investigation_user}
+    password: ${INVESTIGATION_DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+    consumer:
+      group-id: investigation-service
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      properties:
+        enable.idempotence: true
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 8000
+
+    listener:
+      ack-mode: record
+
+server:
+  port: ${INVESTIGATION_SERVICE_PORT:8085}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+trustlens:
+  security:
+    jwt:
+      public-key-path: ${JWT_PUBLIC_KEY_PATH:../../infrastructure/secrets/jwt-public.pem}
+      issuer: trustlens-auth
+      audience: trustlens-api
+
+  outbox:
+    poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:2000}
