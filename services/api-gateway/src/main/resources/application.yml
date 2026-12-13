@@ -27,6 +27,16 @@ spring:
               predicates:
                 - Path=/api/investigations,/api/investigations/**
 
+            - id: notification-service
+              uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8086}
+              predicates:
+                - Path=/api/notifications,/api/notifications/**
+
+            - id: notification-websocket
+              uri: ${NOTIFICATION_WS_URL:ws://localhost:8086}
+              predicates:
+                - Path=/ws/notifications
+
 server:
   port: ${API_GATEWAY_PORT:8000}
 
@@ -45,3 +55,4 @@ trustlens:
       public-key-path: ${JWT_PUBLIC_KEY_PATH:../../infrastructure/secrets/jwt-public.pem}
       issuer: ${JWT_ISSUER:trustlens-auth}
       audience: ${JWT_AUDIENCE:trustlens-api}
+
