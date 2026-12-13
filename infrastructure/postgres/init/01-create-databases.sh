@@ -35,3 +35,5 @@ create_database marketplace_db marketplace_user "$MARKETPLACE_DB_PASSWORD"
 create_database risk_db risk_user "$RISK_DB_PASSWORD"
 
 create_database investigation_db investigation_user "$INVESTIGATION_DB_PASSWORD"
+
+create_database notification_db notification_user "$NOTIFICATION_DB_PASSWORD"

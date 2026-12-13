@@ -95,6 +95,16 @@ public class SecurityConfig {
                     "/api/investigations/*/notes"
                 ).hasAnyRole("ADMIN", "ANALYST")
 
+                .pathMatchers("/ws/notifications")
+                .permitAll()
+
+                .pathMatchers(
+                    HttpMethod.GET,
+                    "/api/notifications",
+                    "/api/notifications/**"
+                )
+                .hasAnyRole("ADMIN", "ANALYST", "VIEWER")
+
                 .anyExchange().denyAll()
             )
 

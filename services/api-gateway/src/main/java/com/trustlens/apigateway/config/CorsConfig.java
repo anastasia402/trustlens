@@ -39,10 +39,26 @@ public class CorsConfig {
         config.setAllowCredentials(false);
         config.setMaxAge(3600L);
 
+        CorsConfiguration websocketConfig =
+            new CorsConfiguration();
+
+        websocketConfig.setAllowedOrigins(List.of(
+            frontendOrigin,
+            "http://localhost:8080"
+        ));
+
+        websocketConfig.setAllowedMethods(List.of("GET"));
+        websocketConfig.setAllowCredentials(false);
+
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
 
         source.registerCorsConfiguration("/api/**", config);
+
+        source.registerCorsConfiguration(
+            "/ws/notifications",
+            websocketConfig
+        );
 
         return new CorsWebFilter(source);
     }
