@@ -1,0 +1,277 @@
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Monitoring</h1>
+      <p class="subtitle">
+        Review marketplace risk assessments.
+      </p>
+    </div>
+
+    <button
+      class="button"
+      (click)="refresh()"
+      [disabled]="loading()">
+      {{ loading() ? 'Loading...' : 'Refresh' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="error-message" role="alert">
+      {{ error() }}
+    </div>
+  }
+
+  @if (statistics(); as stats) {
+    <div class="statistics-grid">
+
+      <div class="statistic">
+        <span>Total assessments</span>
+        <strong>
+          {{ assessments()?.totalElements ?? '—' }}
+        </strong>
+      </div>
+
+      <div class="statistic">
+        <span>Open investigations</span>
+        <strong>{{ stats.open }}</strong>
+      </div>
+
+      <div class="statistic">
+        <span>In progress</span>
+        <strong>{{ stats.inProgress }}</strong>
+      </div>
+
+      <div class="statistic">
+        <span>Resolved investigations</span>
+        <strong>{{ stats.resolved }}</strong>
+      </div>
+
+    </div>
+  }
+
+  <section class="panel">
+
+    <div class="section-header">
+      <h2>Risk assessments</h2>
+
+      @if (assessments(); as result) {
+        <span class="muted">
+                    {{ result.totalElements }} assessments
+                </span>
+      }
+    </div>
+
+    @if (assessments(); as result) {
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+          <tr>
+            <th>Assessment</th>
+            <th>Type</th>
+            <th>Score</th>
+            <th>Risk level</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+          </thead>
+
+          <tbody>
+            @for (item of result.content; track item.id) {
+              <tr>
+                <td class="identifier">
+                  {{ item.id.slice(0, 8) }}
+                </td>
+
+                <td>
+                  {{ entityLabel(item.scoringMethod) }}
+                </td>
+
+                <td class="numeric">
+                  {{ item.riskScore | number:'1.2-2' }}
+                </td>
+
+                <td>
+                                    <span
+                                      class="risk-label"
+                                      [ngClass]="item.riskLevel.toLowerCase()">
+                                        {{ item.riskLevel }}
+                                    </span>
+                </td>
+
+                <td class="muted">
+                  {{ item.createdAt | date:'MMM d, y' }}
+                </td>
+
+                <td>
+                  <button
+                    class="text-button"
+                    (click)="selectedAssessment.set(item)">
+                    View details
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-state">
+                  No assessments available.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+
+                <span class="muted">
+                    Page {{ result.totalPages === 0 ? 0 : result.page + 1 }}
+                  of {{ result.totalPages }}
+                </span>
+
+        <div class="pagination-actions">
+          <button
+            class="button"
+            [disabled]="result.page === 0 || loading()"
+            (click)="changePage(result.page - 1)">
+            Previous
+          </button>
+
+          <button
+            class="button"
+            [disabled]="result.page + 1 >= result.totalPages || loading()"
+            (click)="changePage(result.page + 1)">
+            Next
+          </button>
+        </div>
+
+      </div>
+    }
+
+  </section>
+
+  @if (selectedAssessment(); as assessment) {
+
+    <section class="panel assessment-details">
+
+      <div class="section-header">
+        <div>
+          <h2>
+            {{ entityLabel(assessment.scoringMethod) }}
+            assessment
+          </h2>
+
+          <p class="identifier">
+            {{ assessment.id }}
+          </p>
+        </div>
+
+        <button
+          class="button"
+          (click)="selectedAssessment.set(null)">
+          Close
+        </button>
+      </div>
+
+      <div class="assessment-summary">
+
+        <div class="summary-item">
+          <span>Risk level</span>
+
+          <strong
+            class="risk-label"
+            [ngClass]="assessment.riskLevel.toLowerCase()">
+            {{ assessment.riskLevel }}
+          </strong>
+        </div>
+
+        <div class="summary-item">
+                    <span>
+                        {{ scoringLabel(assessment.scoringMethod) }}
+                    </span>
+
+          <strong class="summary-value">
+            {{ assessment.riskScore | number:'1.2-2' }}
+            @if (assessment.scoringMethod === 'CALIBRATED_CG_PROBABILITY') {
+              %
+            }
+          </strong>
+        </div>
+
+      </div>
+
+      @if (assessment.scoringMethod === 'EMPIRICAL_RESIDUAL_PERCENTILE') {
+
+        <div class="price-comparison">
+
+          <div class="summary-item">
+            <span>Listed price</span>
+            <strong class="summary-value">
+              {{ assessment.statisticalMetrics['actualPrice'] }}
+              {{ assessment.statisticalMetrics['currency'] }}
+            </strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Estimated price</span>
+            <strong class="summary-value">
+              {{ assessment.statisticalMetrics['predictedPrice'] }}
+              {{ assessment.statisticalMetrics['currency'] }}
+            </strong>
+          </div>
+
+        </div>
+
+      }
+
+      <div class="assessment-reason">
+        <h3>Assessment findings</h3>
+
+        <p class="description">
+          {{ assessment.details }}
+        </p>
+      </div>
+
+      <p class="statistical-note">
+        Automated assessments support human review.
+        A risk score does not establish fraud.
+      </p>
+
+      <details class="technical-details">
+
+        <summary>Technical analysis</summary>
+
+        <div class="model-information">
+          <p>
+            <strong>Model:</strong>
+            {{ assessment.modelVersion }}
+          </p>
+
+          <p>
+            <strong>Dataset:</strong>
+            {{ assessment.datasetVersion }}
+          </p>
+        </div>
+
+        <div class="metrics-grid">
+
+          @for (metric of assessment.statisticalMetrics | keyvalue;
+            track metric.key) {
+
+            <div class="metric">
+              <span>{{ metricLabel(metric.key) }}</span>
+              <strong>{{ metric.value ?? 'N/A' }}</strong>
+            </div>
+
+          }
+
+        </div>
+
+      </details>
+
+    </section>
+
+  }
+
+</div>

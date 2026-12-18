@@ -1,0 +1,387 @@
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>Investigations</h1>
+      <p class="subtitle">
+        Review and resolve flagged marketplace activity.
+      </p>
+    </div>
+
+    <button
+      class="button"
+      [disabled]="loading() || busy()"
+      (click)="closeDetails(); loadInvestigations()">
+      Refresh
+    </button>
+  </div>
+
+  @if (error()) {
+    <p class="error-message">{{ error() }}</p>
+  }
+
+  <section class="panel">
+
+    <div class="filters">
+      @for (filter of filters; track filter.value) {
+        <button
+          class="filter"
+          [class.active]="statusFilter() === filter.value"
+          [disabled]="loading() || busy()"
+          (click)="changeFilter(filter.value)">
+          {{ filter.label }}
+        </button>
+      }
+    </div>
+
+    @if (investigations(); as result) {
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+          <tr>
+            <th>Case</th>
+            <th>Type</th>
+            <th>Score</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+          </thead>
+
+          <tbody>
+            @for (item of result.content; track item.id) {
+              <tr>
+                <td class="identifier">
+                  {{ item.id.slice(0, 8) }}
+                </td>
+
+                <td>
+                  {{ item.entityType | titlecase }}
+                </td>
+
+                <td class="numeric">
+                  {{ item.riskScore | number:'1.2-2' }}
+                </td>
+
+                <td>
+                                    <span
+                                      class="status"
+                                      [ngClass]="item.status.toLowerCase()">
+                                        {{ statusLabel(item.status) }}
+                                    </span>
+                </td>
+
+                <td class="muted">
+                  {{ item.createdAt | date:'MMM d, y' }}
+                </td>
+
+                <td>
+                  <button
+                    class="text-button"
+                    [disabled]="busy()"
+                    (click)="openDetails(item)">
+                    View case
+                  </button>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="empty-state">
+                  No investigations found.
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+
+                <span class="muted">
+                    {{ result.page.totalElements }} investigations
+                </span>
+
+        <div class="actions">
+
+          <button
+            class="button"
+            [disabled]="result.page.number === 0 || loading() || busy()"
+            (click)="loadInvestigations(result.page.number - 1)">
+            Previous
+          </button>
+
+          <button
+            class="button"
+            [disabled]="result.page.number + 1 >= result.page.totalPages || loading() || busy()"
+            (click)="loadInvestigations(result.page.number + 1)">
+            Next
+          </button>
+
+        </div>
+      </div>
+    }
+
+  </section>
+
+  @if (selected(); as item) {
+
+    <section class="panel case-details">
+
+      <div class="section-header">
+
+        <div>
+          <h2>Case #{{ item.id.slice(0, 8) }}</h2>
+
+          <p class="subtitle">
+            {{ item.entityType | titlecase }} investigation
+          </p>
+        </div>
+
+        <div class="actions">
+
+          <button
+            class="button"
+            [disabled]="downloading()"
+            (click)="downloadReport()">
+            {{ downloading()
+            ? 'Generating...'
+            : 'Download PDF' }}
+          </button>
+
+          <button
+            class="button"
+            [disabled]="busy()"
+            (click)="closeDetails()">
+            Close
+          </button>
+
+        </div>
+
+      </div>
+
+      @if (actionError()) {
+        <p class="error-message">{{ actionError() }}</p>
+      }
+
+      <div class="case-summary">
+
+        <div class="summary-item">
+          <span>Status</span>
+
+          <strong
+            class="status"
+            [ngClass]="item.status.toLowerCase()">
+            {{ statusLabel(item.status) }}
+          </strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Risk score</span>
+          <strong class="summary-value">
+            {{ item.riskScore | number:'1.2-2' }}
+          </strong>
+        </div>
+
+        <div class="summary-item">
+          <span>Risk level</span>
+          <strong class="high-risk">
+            {{ item.riskLevel }}
+          </strong>
+        </div>
+
+      </div>
+
+      @if (item.entityType === 'LISTING') {
+
+        <div class="case-summary">
+
+          <div class="summary-item">
+            <span>Listed price</span>
+            <strong class="summary-value">
+              {{ item.statisticalMetrics['actualPrice'] }}
+              {{ item.statisticalMetrics['currency'] }}
+            </strong>
+          </div>
+
+          <div class="summary-item">
+            <span>Estimated price</span>
+            <strong class="summary-value">
+              {{ item.statisticalMetrics['predictedPrice'] }}
+              {{ item.statisticalMetrics['currency'] }}
+            </strong>
+          </div>
+
+        </div>
+      }
+
+      <div class="detail-section">
+        <h3>Assessment findings</h3>
+
+        <p class="description">{{ item.details }}</p>
+
+        <p class="muted">
+          Automated assessments do not establish fraud.
+        </p>
+      </div>
+
+      <details class="metadata">
+        <summary>Case information</summary>
+
+        <p>Entity ID: {{ item.entityId }}</p>
+        <p>Seller ID: {{ item.sellerId }}</p>
+        <p>
+          Assigned analyst:
+          {{ item.assignedAnalystId ?? 'Unassigned' }}
+        </p>
+        <p>Model: {{ item.modelVersion }}</p>
+        <p>Dataset: {{ item.datasetVersion }}</p>
+      </details>
+
+      @if (item.status === 'OPEN') {
+
+        <div class="detail-section">
+
+          <h3>Assignment</h3>
+
+          <p class="description">
+            Claim this case to start the investigation.
+          </p>
+
+          <button
+            class="button primary"
+            [disabled]="busy()"
+            (click)="claim()">
+            Claim investigation
+          </button>
+
+        </div>
+      }
+
+      <div class="detail-section">
+
+        <h3>Investigation notes</h3>
+
+        @if (notesError()) {
+          <p class="muted">{{ notesError() }}</p>
+        }
+
+        @if (notes(); as result) {
+
+          @for (note of result.content; track note.id) {
+
+            <div class="note">
+              <p>{{ note.content }}</p>
+
+              <span class="muted">
+                                {{ note.createdAt | date:'MMM d, y, HH:mm' }}
+                            </span>
+            </div>
+
+          } @empty {
+            <p class="description muted">No notes yet.</p>
+          }
+
+          @if (result.page.totalPages > 1) {
+            <div class="actions">
+              <button
+                class="button"
+                [disabled]="result.page.number === 0"
+                (click)="loadNotes(item.id, result.page.number - 1)">
+                Previous
+              </button>
+
+              <button
+                class="button"
+                [disabled]="result.page.number + 1 >= result.page.totalPages"
+                (click)="loadNotes(item.id, result.page.number + 1)">
+                Next
+              </button>
+            </div>
+          }
+        }
+
+        @if (item.status === 'IN_PROGRESS') {
+
+          <textarea
+            [(ngModel)]="noteContent"
+            placeholder="Write an investigation note..."
+            aria-label="Investigation note"
+            maxlength="5000"
+            rows="3">
+          </textarea>
+
+          <button
+            class="button"
+            [disabled]="!noteContent.trim() || busy()"
+            (click)="addNote()">
+            Add note
+          </button>
+
+        }
+
+      </div>
+
+      @if (item.status === 'IN_PROGRESS') {
+
+        <div class="detail-section">
+
+          <h3>Resolve investigation</h3>
+
+          <p class="description muted">
+            Provide a reason based on your investigation.
+          </p>
+
+          <textarea
+            [(ngModel)]="decisionReason"
+            placeholder="Explain your decision..."
+            aria-label="Decision reason"
+            maxlength="5000"
+            rows="4">
+          </textarea>
+
+          <div class="actions">
+
+            <button
+              class="button"
+              [disabled]="!decisionReason.trim() || busy()"
+              (click)="resolve('DISMISSED')">
+              Dismiss case
+            </button>
+
+            <button
+              class="button primary"
+              [disabled]="!decisionReason.trim() || busy()"
+              (click)="resolve('CONFIRMED')">
+              Confirm case
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+      @if (item.decisionReason) {
+
+        <div class="detail-section">
+
+          <h3>Final decision</h3>
+
+          <p class="description">
+            {{ item.decisionReason }}
+          </p>
+
+          <p class="muted">
+            Resolved: {{ item.resolvedAt | date:'medium' }}
+          </p>
+
+        </div>
+
+      }
+
+    </section>
+
+  }
+
+</div>
