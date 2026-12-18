@@ -1,0 +1,18 @@
+@startuml
+!include <C4/C4_Context>
+
+title TrustLens - System Context
+
+Person(admin, "Admin")
+Person(analyst, "Analyst")
+Person(viewer, "Viewer")
+
+System(trustlens, "TrustLens", "Marketplace risk analysis and investigation management")
+System_Ext(aws, "AWS Lambda", "PDF report generation")
+
+Rel(admin, trustlens, "Manages users and data")
+Rel(analyst, trustlens, "Investigates cases")
+Rel(viewer, trustlens, "Views assessments")
+Rel(trustlens, aws, "Generates reports", "HTTPS")
+
+@enduml

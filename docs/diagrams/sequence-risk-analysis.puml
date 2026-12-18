@@ -1,0 +1,51 @@
+@startuml
+
+title Risk Analysis
+
+actor Admin
+participant "API Gateway" as Gateway
+participant "Marketplace Service" as Marketplace
+queue Kafka
+participant "Risk Service" as Risk
+queue RabbitMQ
+participant "ML Analysis Service" as ML
+participant "Investigation Service" as Investigation
+participant "Notification Service" as Notification
+participant "Web Application" as Web
+
+Admin -> Gateway: Create listing or review
+Gateway -> Marketplace: POST request
+Marketplace -> Marketplace: Save entity and outbox event
+Marketplace --> Gateway: 201 Created
+Gateway --> Admin: 201 Created
+
+Marketplace ->> Kafka: ListingCreated / ReviewCreated
+Kafka ->> Risk: Marketplace event
+
+Risk -> Risk: Save analysis request
+Risk ->> RabbitMQ: Analysis command
+RabbitMQ ->> ML: Analyze entity
+
+ML -> ML: Calculate statistical risk
+ML ->> Kafka: AnalysisCompleted
+Kafka ->> Risk: Analysis result
+
+Risk -> Risk: Save risk assessment
+
+alt High risk
+    Risk ->> Kafka: HighRiskDetected
+    Kafka ->> Investigation: HighRiskDetected
+    Investigation -> Investigation: Create case
+    Investigation ->> Kafka: CaseOpened
+
+    Kafka ->> Notification: Risk and case events
+    Notification -> Notification: Save notifications
+    Notification ->> Gateway: WebSocket notifications
+    Gateway ->> Web: Live notifications
+else Low or medium risk
+    note right of Risk
+        No investigation created
+    end note
+end
+
+@enduml

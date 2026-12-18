@@ -1,0 +1,60 @@
+@startuml
+!include <C4/C4_Container>
+
+title TrustLens - Container Diagram
+
+Person(user, "User")
+
+System_Boundary(trustlens, "TrustLens") {
+
+    Container(nginx, "Load Balancer", "Nginx")
+
+    Container(frontend, "Web Application", "Angular", "Shell, Monitoring, Investigation")
+
+    Container(gateway, "API Gateway", "Spring Cloud Gateway", "2 replicas")
+
+    Container(auth, "Auth Service", "Spring Boot")
+    Container(marketplace, "Marketplace Service", "Spring Boot")
+    Container(risk, "Risk Service", "Spring Boot")
+    Container(ml, "ML Analysis Service", "Python, FastAPI")
+    Container(investigation, "Investigation Service", "Spring Boot")
+    Container(notification, "Notification Service", "Spring Boot")
+
+    ContainerQueue(kafka, "Kafka", "Event streaming")
+    ContainerQueue(rabbit, "RabbitMQ", "Message broker")
+
+    ContainerDb(db, "PostgreSQL", "5 separate databases")
+}
+
+System_Ext(lambda, "AWS Lambda", "PDF reports")
+
+Rel(user, nginx, "Uses", "HTTP / WebSocket")
+
+Rel(nginx, frontend, "Serves frontend")
+Rel(nginx, gateway, "Routes API requests")
+
+Rel(gateway, auth, "REST")
+Rel(gateway, marketplace, "REST")
+Rel(gateway, risk, "REST")
+Rel(gateway, investigation, "REST")
+Rel(gateway, notification, "REST / WebSocket")
+
+Rel(marketplace, kafka, "Publishes events")
+Rel(kafka, risk, "Marketplace events and ML results")
+Rel(risk, rabbit, "Analysis commands")
+Rel(rabbit, ml, "Delivers commands")
+Rel(ml, kafka, "Analysis results")
+Rel(risk, kafka, "Risk events")
+Rel(kafka, investigation, "High-risk events")
+Rel(investigation, kafka, "Case events")
+Rel(kafka, notification, "Risk and case events")
+
+Rel(auth, db, "SQL")
+Rel(marketplace, db, "SQL")
+Rel(risk, db, "SQL")
+Rel(investigation, db, "SQL")
+Rel(notification, db, "SQL")
+
+Rel(investigation, lambda, "Generates PDF", "HTTPS")
+
+@enduml

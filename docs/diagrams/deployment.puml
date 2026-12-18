@@ -1,0 +1,73 @@
+@startuml
+
+title TrustLens - Deployment
+
+node "Client" {
+    artifact "Web Browser" as Browser
+}
+
+node "Local Machine" {
+
+    node "Docker Network" {
+
+        node "Nginx :8080" as Nginx
+        node "Frontend :80" as Frontend
+
+        node "API Gateway 1 :8000" as Gateway1
+        node "API Gateway 2 :8000" as Gateway2
+
+        node "Auth Service :8081" as Auth
+        node "Marketplace Service :8082" as Marketplace
+        node "ML Analysis Service :8083" as ML
+        node "Risk Service :8084" as Risk
+        node "Investigation Service :8085" as Investigation
+        node "Notification Service :8086" as Notification
+
+        queue "Kafka" as Kafka
+        queue "RabbitMQ" as RabbitMQ
+        database "PostgreSQL" as DB
+    }
+}
+
+cloud "AWS - eu-central-1" {
+    node "Lambda" as Lambda {
+        artifact "Report Generator"
+    }
+}
+
+Browser --> Nginx : HTTP / WebSocket
+
+Nginx --> Frontend
+Nginx --> Gateway1
+Nginx --> Gateway2
+
+Gateway1 --> Auth
+Gateway1 --> Marketplace
+Gateway1 --> Risk
+Gateway1 --> Investigation
+Gateway1 --> Notification
+
+Gateway2 --> Auth
+Gateway2 --> Marketplace
+Gateway2 --> Risk
+Gateway2 --> Investigation
+Gateway2 --> Notification
+
+Auth -- DB
+Marketplace -- DB
+Risk -- DB
+Investigation -- DB
+Notification -- DB
+
+Marketplace -- Kafka
+Risk -- Kafka
+ML -- Kafka
+Investigation -- Kafka
+Notification -- Kafka
+
+Risk -- RabbitMQ
+ML -- RabbitMQ
+
+Investigation --> Lambda : HTTPS
+
+@enduml

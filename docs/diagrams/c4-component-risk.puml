@@ -1,0 +1,38 @@
+@startuml
+!include <C4/C4_Component>
+
+title TrustLens - Risk Service Components
+
+Container(gateway, "API Gateway", "Spring Cloud Gateway")
+ContainerQueue(kafka, "Kafka")
+ContainerQueue(rabbit, "RabbitMQ")
+ContainerDb(db, "Risk Database", "PostgreSQL")
+
+Container_Boundary(risk, "Risk Service") {
+
+    Component(controller, "REST Controllers", "Spring MVC")
+    Component(query, "Query Services", "Java")
+    Component(consumer, "Kafka Consumers", "Spring Kafka")
+    Component(request, "Analysis Request Service", "Java")
+    Component(result, "Analysis Result Service", "Java")
+    Component(repository, "Repositories", "Spring Data JPA")
+    Component(outbox, "Outbox Publisher", "Java")
+}
+
+Rel(gateway, controller, "REST")
+Rel(controller, query, "Reads assessments and statistics")
+Rel(query, repository, "Queries")
+
+Rel(kafka, consumer, "Delivers events")
+Rel(consumer, request, "Marketplace events")
+Rel(consumer, result, "Analysis results")
+
+Rel(request, repository, "Saves requests and commands")
+Rel(result, repository, "Saves assessments and events")
+
+Rel(repository, db, "SQL")
+Rel(outbox, repository, "Reads pending messages")
+Rel(outbox, rabbit, "Publishes commands")
+Rel(outbox, kafka, "Publishes risk events")
+
+@enduml
