@@ -1,0 +1,4 @@
+{
+  "monitoring": "/mfe/monitoring/remoteEntry.json",
+  "investigation": "/mfe/investigation/remoteEntry.json"
+}

@@ -1,6 +1,24 @@
 name: trustlens
 
 services:
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: trustlens-frontend
+
+    restart: unless-stopped
+
+    expose:
+      - "80"
+
+    networks:
+      - trustlens-network
+
+    mem_limit: 64m
+
   ml-analysis-service:
     build:
       context: ./services/ml-analysis-service
@@ -256,6 +274,7 @@ services:
 
     depends_on:
       - api-gateway
+      - frontend
 
     ports:
       - "127.0.0.1:8080:8080"

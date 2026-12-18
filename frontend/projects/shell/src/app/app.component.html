@@ -1,0 +1,226 @@
+@if (auth.user(); as user) {
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+
+      <a class="brand" routerLink="/monitoring">
+
+        <div class="brand-icon">
+          <lucide-icon
+            [img]="ShieldCheck"
+            [size]="22">
+          </lucide-icon>
+        </div>
+
+        <span>TrustLens</span>
+
+      </a>
+
+      <div class="workspace">
+                <span class="workspace-label">
+                    Workspace
+                </span>
+
+        <span class="workspace-name">
+                    Trust &amp; Safety
+                </span>
+      </div>
+
+      <nav class="navigation">
+
+                <span class="navigation-label">
+                    Operations
+                </span>
+
+        <a
+          routerLink="/monitoring"
+          routerLinkActive="active"
+          (click)="notificationsOpen.set(false)">
+
+          <lucide-icon
+            [img]="LayoutDashboard"
+            [size]="18">
+          </lucide-icon>
+
+          <span>Monitoring</span>
+
+        </a>
+
+        <a
+          routerLink="/investigations"
+          routerLinkActive="active"
+          (click)="notificationsOpen.set(false)">
+
+          <lucide-icon
+            [img]="ClipboardList"
+            [size]="18">
+          </lucide-icon>
+
+          <span>Investigations</span>
+
+        </a>
+
+      </nav>
+
+      <div class="sidebar-footer">
+        TrustLens Platform
+      </div>
+
+    </aside>
+
+    <div class="main-layout">
+
+      <header class="header">
+
+                <span class="header-title">
+                    Marketplace operations
+                </span>
+
+        <div class="header-actions">
+
+          <div class="notification-container">
+
+            <button
+              class="icon-button notification-button"
+              aria-label="Notifications"
+              [attr.aria-expanded]="notificationsOpen()"
+              (click)="toggleNotifications()">
+
+              <lucide-icon
+                [img]="Bell"
+                [size]="20">
+              </lucide-icon>
+
+              @if (notificationService.unreadCount() > 0) {
+
+                <span class="notification-count">
+                                    {{ notificationService.unreadCount() > 99
+                  ? '99+'
+                  : notificationService.unreadCount() }}
+                                </span>
+
+              }
+
+            </button>
+
+            @if (notificationsOpen()) {
+
+              <div class="notification-panel">
+
+                <div class="notification-header">
+
+                  <h3>Notifications</h3>
+
+                  <div class="connection-status">
+
+                                        <span
+                                          class="connection-dot"
+                                          [class.connected]="notificationService.connected()">
+                                        </span>
+
+                    {{ notificationService.connected()
+                    ? 'Connected'
+                    : 'Disconnected' }}
+
+                  </div>
+
+                </div>
+
+                <div class="notification-list">
+
+                  @for (
+                    item of notificationService.notifications();
+                    track item.eventId
+                    ) {
+
+                    <div class="notification-item">
+
+                      <div
+                        class="notification-icon"
+                        [class.alert]="item.eventType === 'HighRiskDetected'">
+
+                        <lucide-icon
+                          [img]="item.eventType === 'HighRiskDetected'
+                                                        ? ShieldCheck
+                                                        : ClipboardList"
+                          [size]="18">
+                        </lucide-icon>
+
+                      </div>
+
+                      <div class="notification-content">
+
+                        <strong>
+                          {{ item.title }}
+                        </strong>
+
+                        <p>
+                          {{ item.message }}
+                        </p>
+
+                        <time>
+                          {{ item.createdAt | date:'MMM d, HH:mm' }}
+                        </time>
+
+                      </div>
+
+                    </div>
+
+                  } @empty {
+
+                    <div class="notification-empty">
+                      No notifications yet.
+                    </div>
+
+                  }
+
+                </div>
+
+                <div class="notification-footer">
+                  Recent activity
+                </div>
+
+              </div>
+
+            }
+
+          </div>
+
+          <div class="header-divider"></div>
+
+          <div class="user-information">
+
+                        <span class="user-name">
+                            {{ user.firstName }} {{ user.lastName }}
+                        </span>
+
+            <span class="user-role">
+                            {{ user.role }}
+                        </span>
+
+          </div>
+
+          <button
+            class="logout-button"
+            (click)="auth.logout()">
+            Sign out
+          </button>
+
+        </div>
+
+      </header>
+
+      <main class="content">
+        <router-outlet></router-outlet>
+      </main>
+
+    </div>
+
+  </div>
+
+} @else {
+
+  <router-outlet></router-outlet>
+
+}
