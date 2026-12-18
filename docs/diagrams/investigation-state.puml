@@ -1,0 +1,17 @@
+@startuml
+
+title Investigation Lifecycle
+
+[*] --> OPEN : HighRiskDetected
+
+OPEN --> IN_PROGRESS : Claim case
+
+IN_PROGRESS --> IN_PROGRESS : Add note
+
+IN_PROGRESS --> CONFIRMED : Confirm
+IN_PROGRESS --> DISMISSED : Dismiss
+
+CONFIRMED --> [*]
+DISMISSED --> [*]
+
+@enduml

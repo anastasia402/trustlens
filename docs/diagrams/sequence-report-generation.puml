@@ -1,0 +1,28 @@
+@startuml
+
+title Report Generation
+
+actor User
+participant "Web Application" as Web
+participant "API Gateway" as Gateway
+participant "Investigation Service" as Investigation
+database PostgreSQL as DB
+participant "AWS Lambda" as Lambda
+
+User -> Web: Download report
+Web -> Gateway: GET /api/investigations/{id}/report
+Gateway -> Investigation: Forward request
+
+Investigation -> DB: Find investigation
+DB --> Investigation: Investigation data
+
+Investigation -> Lambda: Invoke function (JSON)
+Lambda -> Lambda: Generate PDF
+Lambda --> Investigation: Base64 encoded PDF
+
+Investigation -> Investigation: Decode PDF
+Investigation --> Gateway: PDF response
+Gateway --> Web: PDF response
+Web --> User: Download file
+
+@enduml
