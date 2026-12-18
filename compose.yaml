@@ -109,6 +109,10 @@ services:
       JWT_PUBLIC_KEY_PATH: /app/secrets/jwt-public.pem
       OUTBOX_POLL_INTERVAL_MS: 2000
       INVESTIGATION_SERVICE_URL: http://investigation-service:8085
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID:-}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY:-}
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      AWS_LAMBDA_FUNCTION_NAME: ${AWS_LAMBDA_FUNCTION_NAME:-trustlens-report-generator}
 
     ports:
       - "127.0.0.1:8085:8085"

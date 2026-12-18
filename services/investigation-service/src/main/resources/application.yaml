@@ -59,3 +59,8 @@ trustlens:
 
   outbox:
     poll-interval-ms: ${OUTBOX_POLL_INTERVAL_MS:2000}
+
+  aws:
+    region: ${AWS_REGION:eu-central-1}
+    lambda:
+      function-name: ${AWS_LAMBDA_FUNCTION_NAME:trustlens-report-generator}

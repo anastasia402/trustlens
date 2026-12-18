@@ -101,4 +101,14 @@ public class GlobalExceptionHandler {
             "Invalid request format or parameter"
         );
     }
+
+    @ExceptionHandler(ReportGenerationException.class)
+    public ProblemDetail handleReportGeneration(
+        ReportGenerationException exception
+    ) {
+        return ProblemDetail.forStatusAndDetail(
+            HttpStatus.BAD_GATEWAY,
+            "Unable to generate investigation report"
+        );
+    }
 }

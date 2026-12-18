@@ -14,6 +14,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
+import com.trustlens.investigation.service.ReportService;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
 import java.util.UUID;
 
 @RestController
@@ -21,11 +26,33 @@ import java.util.UUID;
 public class InvestigationController {
 
     private final InvestigationService service;
+    private final ReportService reportService;
 
     public InvestigationController(
-        InvestigationService service
+        InvestigationService service,
+        ReportService reportService
     ) {
         this.service = service;
+        this.reportService = reportService;
+    }
+
+    @GetMapping("/{id}/report")
+    public ResponseEntity<byte[]> downloadReport(
+        @PathVariable UUID id
+    ) {
+        var investigation = service.getById(id);
+
+        byte[] pdf = reportService.generateReport(investigation);
+
+        return ResponseEntity.ok()
+            .contentType(MediaType.APPLICATION_PDF)
+            .header(
+                HttpHeaders.CONTENT_DISPOSITION,
+                "attachment; filename=\"investigation-" + id + ".pdf\""
+            )
+            .header(HttpHeaders.CACHE_CONTROL, "no-store")
+            .contentLength(pdf.length)
+            .body(pdf);
     }
 
     @GetMapping
