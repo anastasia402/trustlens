@@ -86,3 +86,9 @@ playwright-report/
 *.log
 tmp/
 temp/
+
+# Report generator
+functions/report-generator/build/
+functions/report-generator/.venv/
+functions/report-generator/.coverage
+functions/venv/
